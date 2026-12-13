@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, url_for
 import google.generativeai as genai
 
@@ -9,7 +10,7 @@ def home():
     return render_template("home.html")
  
 # AI-Powered Cattle Solutions Route
-genai.configure(api_key="AIzaSyD7yvvskWyuzMypw9AyaGQ1BF54yNjIgl4")
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", "YOUR_GEMINI_API_KEY"))
 model = genai.GenerativeModel("gemini-2.0-flash")
 
 @app.route('/ai_cattle', methods=['GET'])
